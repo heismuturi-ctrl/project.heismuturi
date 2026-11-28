@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projectHeis Admin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #111;
+      color: #eee;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    h1 { margin-bottom: 1.5rem; color: #e63946; }
+    .card {
+      background: #1c1c1c;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 1rem;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #222;
+      color: #fff;
+      font-size: 1rem;
+    }
+    button {
+      background: #e63946;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { background: #c1121f; }
+    .btn-secondary {
+      background: #333;
+    }
+    .btn-secondary:hover { background: #444; }
+    .hidden { display: none; }
+    .success {
+      background: #1a3a1a;
+      color: #8f8;
+      padding: 0.8rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+    .track-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .track-row input { margin-bottom: 0; }
+    .remove-btn {
+      background: #555;
+      width: auto;
+      padding: 0.7rem 1rem;
+    }
+    #login-box { max-width: 400px; margin: 4rem auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div id="login-box" class="card">
+      <h1>Admin Login</h1>
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter admin password">
+      <button onclick="login()">Login</button>
+      <p style="font-size:0.85rem; opacity:0.7; margin-top:1rem;">
+        Default password: <strong>heis2027</strong> (change it in the code)
+      </p>
+    </div>
+
+    <!-- DASHBOARD (hidden until login) -->
+    <div id="dashboard" class="hidden">
+      <h1>projectHeis Admin</h1>
+      <p style="margin-bottom:1.5rem; opacity:0.8;">Changes are saved in this browser only.</p>
+
+      <div id="message" class="success hidden"></div>
+
+      <!-- Contribution Progress -->
+      <div class="card">
+        <h2 style="margin-bottom:1rem;">Contribution Progress</h2>
+        <label>Amount raised so far (KES)</label>
+        <input type="number" id="raised" min="0" value="0">
+        <button onclick="saveRaised()">Save Progress</button>
+      </div>
+
+      <!-- Track List -->
+      <div class="card">
+        <h2 style="margin-bottom:1rem;">MZIKI Tracks</h2>
+        <p style="font-size:0.9rem; opacity:0.8; margin-bottom:1rem;">
+          Enter the exact file name of the MP3 that is inside the <code>audio/</code> folder.
+        </p>
+        <div id="tracks-container"></div>
+        <button class="btn-secondary" onclick="addTrackRow()">+ Add another track</button>
+        <button onclick="saveTracks()" style="margin-top:0.5rem;">Save Track List</button>
+      </div>
+
+      <div class="card">
+        <button class="btn-secondary" onclick="logout()">Logout</button>
+        <a href="index.html" style="display:inline-block; margin-top:1rem; color:#e63946;">← Back to website</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================== CHANGE THIS PASSWORD ==================
+    const ADMIN_PASSWORD = "heis2027";
+    // ==========================================================
+
+    function login() {
+      const pass = document.getElementById("password").value;
+      if (pass === ADMIN_PASSWORD) {
+        document.getElementById("login-box").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        loadData();
+      } else {
+        alert("Wrong password");
+      }
+    }
+
+    function logout() {
+      document.getElementById("dashboard").classList.add("hidden");
+      document.getElementById("login-box").classList.remove("hidden");
+      document.getElementById("password").value = "";
+    }
+
+    function showMessage(text) {
+      const el = document.getElementById("message");
+      el.textContent = text;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function loadData() {
+      // Load raised amount
+      const raised = localStorage.getItem("heis_raised") || "0";
+      document.getElementById("raised").value = raised;
+
+      // Load tracks
+      const saved = localStorage.getItem("heis_tracks");
+      let tracks = [];
+      if (saved) {
+        try { tracks = JSON.parse(saved); } catch(e) {}
+      }
+      if (tracks.length === 0) {
+        tracks = [
+          { title: "Track 1 – Title Here", src: "audio/track1.mp3" },
+          { title: "Track 2 – Title Here", src: "audio/track2.mp3" }
+        ];
+      }
+      renderTrackRows(tracks);
+    }
+
+    function renderTrackRows(tracks) {
+      const container = document.getElementById("tracks-container");
+      container.innerHTML = "";
+      tracks.forEach((t, i) => {
+        const row = document.createElement("div");
+        row.className = "track-row";
+        row.innerHTML = `
+          <input type="text" placeholder="Song title" value="${t.title || ''}" data-field="title">
+          <input type="text" placeholder="audio/filename.mp3" value="${t.src || ''}" data-field="src">
+          <button class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function addTrackRow() {
+      const container = document.getElementById("tracks-container");
+      const row = document.createElement("div");
+      row.className = "track-row";
+      row.innerHTML = `
+        <input type="text" placeholder="Song title" data-field="title">
+        <input type="text" placeholder="audio/filename.mp3" data-field="src">
+        <button class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function saveRaised() {
+      const value = document.getElementById("raised").value;
+      localStorage.setItem("heis_raised", value);
+      showMessage("Progress saved!");
+    }
+
+    function saveTracks() {
+      const rows = document.querySelectorAll(".track-row");
+      const tracks = [];
+      rows.forEach(row => {
+        const title = row.querySelector('[data-field="title"]').value.trim();
+        const src = row.querySelector('[data-field="src"]').value.trim();
+        if (title && src) {
+          tracks.push({ title, src });
+        }
+      });
+      localStorage.setItem("heis_tracks", JSON.stringify(tracks));
+      showMessage("Track list saved! Refresh the main website to see changes.");
+    }
+
+    // Optional: press Enter to login
+    document.getElementById("password")?.addEventListener("keyup", function(e) {
+      if (e.key === "Enter") login();
+    });
+  </script>
+</body>
+</html>
