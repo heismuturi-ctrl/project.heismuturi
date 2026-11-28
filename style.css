@@ -292,6 +292,27 @@ code {
     flex-wrap: wrap;
     justify-content: center;
   }
+  /* Payment form inside modal */
+#modal-body label {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+#modal-body input,
+#modal-body select {
+  width: 100%;
+  padding: 0.7rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #222;
+  color: #fff;
+  font-size: 1rem;
+}
+
+#modal-body button {
+  transition: background 0.2s;
+}
   
   .hero {
     padding: 4rem 1rem 3rem;
