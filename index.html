@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projectHeis | MZIKI</title>
+  <meta name="description" content="Listen to MZIKI by projectHeis. Support the 27 February 2027 concert.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-cover"></div>
+
+  <header>
+    <div class="logo">projectHeis</div>
+    <nav>
+      <a href="#music">MZIKI</a>
+      <a href="#events">heisEvents</a>
+      <a href="#contribute">Contribute</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>projectHeis</h1>
+      <p class="tagline">MZIKI • Live on 27 February 2027</p>
+      <a href="#events" class="btn">heisEvents</a>
+    </section>
+
+    <section id="music" class="section">
+      <h2>MZIKI Album</h2>
+      <p>Stream the tracks below. Upload your own audio files into the <code>audio/</code> folder and update the list in <code>js/app.js</code>.</p>
+      
+      <div id="player-list" class="player-list">
+        <!-- Tracks injected by JS -->
+      </div>
+    </section>
+
+    <section id="events" class="section">
+      <h2>heisEvents</h2>
+      <p>27 February 2027 Concert</p>
+      
+      <div class="event-cards">
+        <div class="card">
+          <div class="icon">🎫</div>
+          <h3>Book Concert Ticket</h3>
+          <p>Secure your place for the 27 February 2027 performance.</p>
+          <button class="btn" onclick="showTicketInfo()">Book Ticket</button>
+        </div>
+        
+        <div class="card">
+          <div class="icon">❤️</div>
+          <h3>KES 10 Contribution</h3>
+          <p>Contribute to help set up the performance. Target: KES 20,000.</p>
+          <button class="btn" onclick="showContribute()">Contribute KES 10+</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" class="section">
+      <h2>Support the Performance</h2>
+      <p>Local and international supporters are invited. Target: <strong>KES 20,000</strong></p>
+      
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p id="progress-text">KES 0 of KES 20,000 raised</p>
+      </div>
+
+      <div class="payment-box">
+        <h3>How to contribute</h3>
+        
+        <div class="pay-method">
+          <h4>M-Pesa (Paybill)</h4>
+          <p><strong>Paybill:</strong> 400200</p>
+          <p><strong>Account:</strong> 01103247541001</p>
+          <p><strong>Name:</strong> Joseph Muturi</p>
+          <p>Enter any amount (suggested KES 10 or more). Use your name or “Concert” as the account reference if possible.</p>
+        </div>
+
+        <div class="pay-method">
+          <h4>Pochi La Biashara</h4>
+          <p><strong>Number:</strong> 0714387083</p>
+          <p><strong>Name:</strong> Kellen Muturi</p>
+        </div>
+
+        <div class="pay-method">
+          <h4>Cards & International</h4>
+          <p>Visa • Mastercard • American Express • PayPal • WorldRemit</p>
+          <p>Full card/PayPal automation requires a payment gateway account (Paystack, Pesapal, IntaSend, etc.). Until then, contact us to arrange payment or use M-Pesa / bank transfer.</p>
+          <p>Email: <a href="mailto:heismuturimanagement@gmail.com">heismuturimanagement@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>All feedback and responses about this project:</p>
+      <p><a href="mailto:heismuturimanagement@gmail.com">heismuturimanagement@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 projectHeis. All rights reserved.</p>
+  </footer>
+
+  <!-- Simple modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
