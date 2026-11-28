@@ -58,39 +58,104 @@ function updateProgress() {
 function showTicketInfo() {
   window.open("https://ticketblaze.co.ke/events/heismuturi", "_blank");
 }
-
 function showContribute() {
   const body = document.getElementById("modal-body");
   body.innerHTML = `
-    <h3>Contribute/Donate</h3>
+    <h3>Contribute to the Performance</h3>
     <p>Target: <strong>KES 20,000</strong></p>
-    <p>Suggested: KES 10 or any amount you choose.</p>
-    <hr style="border:none;border-top:1px solid #333;margin:1rem 0">
-    <p><strong>M-Pesa Paybill</strong><br>
-    Paybill: 400200<br>
-    Account: 01103247541001<br>
-    Name: Joseph Muturi</p>
-    <p style="margin-top:0.8rem"><strong>Pochi La Biashara</strong><br>
-    Number: 0714387083<br>
-    Name: Kellen Muturi</p>
-    <p style="margin-top:1rem;font-size:0.9rem">
-      After paying, email the receipt to heismuturimanagement@gmail.com so the progress can be updated.
-    </p>
+
+    <div id="payment-form">
+      <label style="display:block;margin:1rem 0 0.3rem;">Your Phone Number</label>
+      <input type="tel" id="phone" placeholder="07XX XXX XXX" 
+             style="width:100%;padding:0.7rem;border-radius:6px;border:1px solid #444;background:#222;color:#fff;font-size:1rem;">
+
+      <label style="display:block;margin:1rem 0 0.3rem;">Payment Method</label>
+      <select id="method" style="width:100%;padding:0.7rem;border-radius:6px;border:1px solid #444;background:#222;color:#fff;font-size:1rem;">
+        <option value="mpesa">M-Pesa</option>
+        <option value="airtel">Airtel Money</option>
+        <option value="card">Visa / Mastercard / American Express</option>
+      </select>
+
+      <button onclick="processContribution()" 
+              style="width:100%;margin-top:1.5rem;padding:0.8rem;background:#e63946;color:white;border:none;border-radius:6px;font-weight:600;cursor:pointer;">
+        Continue
+      </button>
+    </div>
+
+    <div id="payment-result" style="display:none;"></div>
   `;
   document.getElementById("modal").classList.remove("hidden");
 }
 
-function closeModal() {
-  document.getElementById("modal").classList.add("hidden");
+function processContribution() {
+  const phone = document.getElementById("phone").value.trim();
+  const method = document.getElementById("method").value;
+
+  if (!phone) {
+    alert("Please enter your phone number");
+    return;
+  }
+
+  let message = "";
+
+  if (method === "mpesa" || method === "airtel") {
+    message = `
+      <h3>Send your contribution</h3>
+      <p>Phone: <strong>${phone}</strong></p>
+      <p style="margin:1rem 0;">Please send any amount (KES 10 or more) using the details below:</p>
+      
+      <div style="background:#222;padding:1rem;border-radius:8px;margin:1rem 0;">
+        <p><strong>M-Pesa Paybill</strong></p>
+        <p>Paybill: <strong>400200</strong></p>
+        <p>Account: <strong>01103247541001</strong></p>
+        <p>Name: Joseph Muturi</p>
+        <br>
+        <p><strong>Or Pochi La Biashara</strong></p>
+        <p>Number: <strong>0714387083</strong></p>
+        <p>Name: Kellen Muturi</p>
+      </div>
+
+      <button onclick="copyPaybill()" style="width:100%;padding:0.7rem;background:#333;color:white;border:none;border-radius:6px;margin-bottom:0.8rem;cursor:pointer;">
+        Copy Paybill Details
+      </button>
+      <p style="font-size:0.9rem;opacity:0.8;">
+        After paying, you can email the confirmation to<br>
+        <a href="mailto:heismuturimanagement@gmail.com" style="color:#e63946;">heismuturimanagement@gmail.com</a>
+      </p>
+    `;
+  } else {
+    // Card option
+    message = `
+      <h3>Card Payment</h3>
+      <p>Phone: <strong>${phone}</strong></p>
+      <p style="margin:1rem 0;">
+        For Visa, Mastercard or American Express payments, please contact us directly so we can send you a secure payment link.
+      </p>
+      <p>
+        Email: <a href="mailto:heismuturimanagement@gmail.com" style="color:#e63946;">heismuturimanagement@gmail.com</a>
+      </p>
+      <p style="margin-top:1rem;font-size:0.9rem;opacity:0.8;">
+        (Automated card payments require a payment gateway which will be added later.)
+      </p>
+    `;
+  }
+
+  document.getElementById("payment-form").style.display = "none";
+  const result = document.getElementById("payment-result");
+  result.innerHTML = message;
+  result.style.display = "block";
 }
 
-document.getElementById("modal")?.addEventListener("click", function(e) {
-  if (e.target === this) closeModal();
-});
+function copyPaybill() {
+  const text = `Paybill: 400200\nAccount: 01103247541001\nName: Joseph Muturi\n\nOr Pochi: 0714387083 (Kellen Muturi)`;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Paybill details copied!");
+  }).catch(() => {
+    alert("Copy failed. Please copy manually.");
+  });
+}
 
-document.addEventListener("DOMContentLoaded", () => {
-  renderTracks();
-  updateProgress();
+
 });
 
 
