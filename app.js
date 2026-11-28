@@ -58,6 +58,8 @@ function updateProgress() {
 function showTicketInfo() {
   window.open("https://ticketblaze.co.ke/events/heismuturi", "_blank");
 }
+
+// ===== NEW CONTRIBUTE FUNCTION WITH PHONE + PAYMENT METHOD =====
 function showContribute() {
   const body = document.getElementById("modal-body");
   body.innerHTML = `
@@ -124,7 +126,6 @@ function processContribution() {
       </p>
     `;
   } else {
-    // Card option
     message = `
       <h3>Card Payment</h3>
       <p>Phone: <strong>${phone}</strong></p>
@@ -155,7 +156,22 @@ function copyPaybill() {
   });
 }
 
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+}
 
+// Close modal when clicking outside
+document.getElementById("modal")?.addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
 });
+
+// Start everything when page loads
+document.addEventListener("DOMContentLoaded", () => {
+  renderTracks();
+  updateProgress();
+});
+
+
+
 
 
